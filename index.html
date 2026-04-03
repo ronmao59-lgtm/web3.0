@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR的AI作品集</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --neon1: #00f0ff;
+      --neon2: #ff00c8;
+      --neon3: #ffe600;
+      --card-bg: rgba(10, 10, 30, 0.75);
+      --border: rgba(0, 240, 255, 0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', 'PingFang SC', sans-serif;
+      background: #050510;
+      color: #e0e0ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #vanta-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 20px 80px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .avatar-wrap {
+      display: inline-block;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(var(--neon1), var(--neon2), var(--neon3), var(--neon1));
+      animation: spin 4s linear infinite;
+      z-index: -1;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid #050510;
+      display: block;
+      object-fit: cover;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .title {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--neon1), var(--neon2), var(--neon3), var(--neon1));
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradMove 4s linear infinite, glitch 6s infinite;
+      margin-bottom: 14px;
+    }
+
+    @keyframes gradMove {
+      0%   { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    @keyframes glitch {
+      0%, 94%, 100% { text-shadow: none; transform: none; }
+      95% { text-shadow: 3px 0 var(--neon2), -3px 0 var(--neon1); transform: skewX(-2deg); }
+      97% { text-shadow: -3px 0 var(--neon2), 3px 0 var(--neon1); transform: skewX(2deg); }
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      color: rgba(200, 200, 255, 0.8);
+      margin-bottom: 24px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--neon1);
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: box-shadow 0.3s, border-color 0.3s, color 0.3s;
+      backdrop-filter: blur(8px);
+      user-select: none;
+    }
+
+    .badge:hover {
+      border-color: var(--neon1);
+      box-shadow: 0 0 14px var(--neon1);
+      color: #fff;
+    }
+
+    .badge.copied {
+      border-color: var(--neon3);
+      box-shadow: 0 0 14px var(--neon3);
+      color: var(--neon3);
+    }
+
+    /* ── Section ── */
+    .section { margin-bottom: 60px; }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--neon1);
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--neon1), transparent);
+    }
+
+    /* ── Cards ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-decoration: none;
+      color: inherit;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--neon1);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.35), 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    .card-icon { font-size: 2rem; }
+
+    .card-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card-url {
+      font-size: 0.76rem;
+      color: rgba(0, 240, 255, 0.6);
+      word-break: break-all;
+    }
+
+    .card-arrow {
+      margin-top: auto;
+      font-size: 0.82rem;
+      color: var(--neon1);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover .card-arrow { opacity: 1; }
+
+    /* game cards */
+    .card.game:hover {
+      border-color: var(--neon2);
+      box-shadow: 0 0 24px rgba(255, 0, 200, 0.4), 0 8px 32px rgba(0,0,0,0.5);
+    }
+    .card.game .card-arrow { color: var(--neon2); }
+
+    /* app cards */
+    .card.app:hover {
+      border-color: var(--neon3);
+      box-shadow: 0 0 24px rgba(255, 230, 0, 0.3), 0 8px 32px rgba(0,0,0,0.5);
+    }
+    .card.app .card-arrow { color: var(--neon3); }
+
+    /* ── Video Cards ── */
+    .video-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(157, 78, 221, 0.3);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card:hover {
+      transform: translateY(-5px);
+      border-color: #9d4edd;
+      box-shadow: 0 0 28px rgba(157, 78, 221, 0.45), 0 8px 32px rgba(0,0,0,0.6);
+    }
+
+    .video-iframe-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0d0d2b;
+    }
+
+    .video-iframe-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-info {
+      padding: 12px 16px 14px;
+    }
+
+    .video-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.4;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      color: rgba(150,150,200,0.5);
+      font-size: 0.8rem;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(10, 10, 40, 0.95);
+      border: 1px solid var(--neon3);
+      color: var(--neon3);
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 20px rgba(255, 230, 0, 0.3);
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+      .video-cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 360px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="vanta-bg"></div>
+
+<div class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="avatar-wrap">
+      <img class="avatar" src="avatar.png" alt="MR" />
+    </div>
+    <h1 class="title">MR的AI作品集</h1>
+    <p class="subtitle">欢迎和我一起玩AI ~~</p>
+    <div class="social-links">
+      <a class="badge" href="https://www.xiaohongshu.com/user/search?keyword=%E6%9D%AD%E5%B7%9E%E9%9D%92%E5%B9%B4" target="_blank" rel="noopener">
+        📕 小红书：@杭州青年
+      </a>
+      <span class="badge" onclick="copyWechat(this)" title="点击复制微信号">
+        💬 微信：MAORONG6868
+      </span>
+    </div>
+  </section>
+
+  <!-- Games -->
+  <section class="section">
+    <h2 class="section-title">🎮 我的AI游戏</h2>
+    <div class="cards">
+      <a class="card game" href="https://card8.chengz-ai.top/" target="_blank" rel="noopener">
+        <div class="card-icon">🃏</div>
+        <div class="card-name">卡牌游戏</div>
+        <div class="card-url">card8.chengz-ai.top</div>
+        <div class="card-arrow">立即游玩 →</div>
+      </a>
+      <a class="card game" href="https://sum.chengz-ai.top/" target="_blank" rel="noopener">
+        <div class="card-icon">🔢</div>
+        <div class="card-name">数块消除游戏</div>
+        <div class="card-url">sum.chengz-ai.top</div>
+        <div class="card-arrow">立即游玩 →</div>
+      </a>
+      <a class="card game" href="https://tafang8.chengz-ai.top/" target="_blank" rel="noopener">
+        <div class="card-icon">🛡️</div>
+        <div class="card-name">新星防御游戏</div>
+        <div class="card-url">tafang8.chengz-ai.top</div>
+        <div class="card-arrow">立即游玩 →</div>
+      </a>
+      <a class="card game" href="https://star8.chengz-ai.top/" target="_blank" rel="noopener">
+        <div class="card-icon">🚀</div>
+        <div class="card-name">云钦星际先锋</div>
+        <div class="card-url">star8.chengz-ai.top</div>
+        <div class="card-arrow">立即游玩 →</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Apps -->
+  <section class="section">
+    <h2 class="section-title">🤖 我的AI应用</h2>
+    <div class="cards">
+      <a class="card app" href="https://www.doubao.com/share/code/dad15dc57a31308b?is_code=1" target="_blank" rel="noopener">
+        <div class="card-icon">🎨</div>
+        <div class="card-name">色彩敏感度游戏</div>
+        <div class="card-url">doubao.com</div>
+        <div class="card-arrow">立即体验 →</div>
+      </a>
+      <a class="card app" href="https://amzu2ljseyau.space.minimaxi.com" target="_blank" rel="noopener">
+        <div class="card-icon">🏠</div>
+        <div class="card-name">探索你的原生家庭影响</div>
+        <div class="card-url">amzu2ljseyau.space.minimaxi.com</div>
+        <div class="card-arrow">立即体验 →</div>
+      </a>
+      <a class="card app" href="https://lovetest8.chengz-ai.top/" target="_blank" rel="noopener">
+        <div class="card-icon">💑</div>
+        <div class="card-name">测测你喜欢他的程度</div>
+        <div class="card-url">lovetest8.chengz-ai.top</div>
+        <div class="card-arrow">立即体验 →</div>
+      </a>
+      <a class="card app" href="https://test.chengz-ai.top/" target="_blank" rel="noopener">
+        <div class="card-icon">📝</div>
+        <div class="card-name">英语单词测试</div>
+        <div class="card-url">test.chengz-ai.top</div>
+        <div class="card-arrow">立即体验 →</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Videos -->
+  <section class="section">
+    <h2 class="section-title" style="color: #c084fc;">🎬 我的AI视频</h2>
+    <div class="video-cards">
+      <div class="video-card">
+        <div class="video-iframe-wrap">
+          <iframe src="https://player.bilibili.com/player.html?bvid=BV1RGP1z1EhG&autoplay=0" allowfullscreen scrolling="no" allow="autoplay; fullscreen"></iframe>
+        </div>
+        <div class="video-info"><div class="video-title">末日医院突围</div></div>
+      </div>
+      <div class="video-card">
+        <div class="video-iframe-wrap">
+          <iframe src="https://player.bilibili.com/player.html?bvid=BV1s3wuz9Ewz&autoplay=0" allowfullscreen scrolling="no" allow="autoplay; fullscreen"></iframe>
+        </div>
+        <div class="video-info"><div class="video-title">三体之水滴之后</div></div>
+      </div>
+      <div class="video-card">
+        <div class="video-iframe-wrap">
+          <iframe src="https://player.bilibili.com/player.html?bvid=BV1GrAMzMEbE&autoplay=0" allowfullscreen scrolling="no" allow="autoplay; fullscreen"></iframe>
+        </div>
+        <div class="video-info"><div class="video-title">鎏金谷恩仇录之众议令篇</div></div>
+      </div>
+      <div class="video-card">
+        <div class="video-iframe-wrap">
+          <iframe src="https://player.bilibili.com/player.html?bvid=BV17xXbBCEhM&autoplay=0" allowfullscreen scrolling="no" allow="autoplay; fullscreen"></iframe>
+        </div>
+        <div class="video-info"><div class="video-title">红旗飘飘</div></div>
+      </div>
+      <div class="video-card">
+        <div class="video-iframe-wrap">
+          <iframe src="https://player.bilibili.com/player.html?bvid=BV17v9EBSEh8&autoplay=0" allowfullscreen scrolling="no" allow="autoplay; fullscreen"></iframe>
+        </div>
+        <div class="video-info"><div class="video-title">机甲元年 • 铸魂</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 MR · Powered by AI &amp; ❤️</footer>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ 微信号已复制</div>
+
+<script>
+  VANTA.BIRDS({
+    el: "#vanta-bg",
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 200.00,
+    minWidth: 200.00,
+    scale: 1.00,
+    scaleMobile: 1.00,
+    backgroundColor: 0x050510,
+    color1: 0x00f0ff,
+    color2: 0xff00c8,
+    colorMode: "lerp",
+    birdSize: 1.2,
+    wingSpan: 28,
+    speedLimit: 4,
+    separation: 60,
+    alignment: 50,
+    cohesion: 50,
+    quantity: 3
+  });
+
+  function copyWechat(el) {
+    navigator.clipboard.writeText('MAORONG6868').then(() => {
+      el.classList.add('copied');
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        el.classList.remove('copied');
+        toast.classList.remove('show');
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
