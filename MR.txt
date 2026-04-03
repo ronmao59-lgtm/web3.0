@@ -1,0 +1,37 @@
+帮我开发个人AI作品集网站，响应式布局手机和电脑都可以访问，内容为：
+
+头像图
+MR的AI作品集
+欢迎和我一起玩AI~~
+小红书：@杭州青年
+微信号：MAORONG6868
+
+AI 作品：  我的AI游戏：
+卡牌游戏：https://card8.chengz-ai.top
+数块消除游戏： https://sum.chengz-ai.top/
+新星防御游戏：https://tafang8.chengz-ai.top/
+云钦星际先锋游戏： https://star8.chengz-ai.top/
+
+我的AI应用：
+色彩敏感度游戏：https://www.doubao.com/share/code/dad15dc57a31308b?is_code=1
+探索你的原生家庭的影响：https://amzu2ljseyau.space.minimaxi.com/
+测测你喜欢他的程度：https://lovetest8.chengz-ai.top/
+英语单词测试：https://test.chengz-ai.top/
+
+
+我的AI视频：（网页嵌入视频可以在线播放）
+末日医院突围：https://b23.tv/MVRO279
+三体之水滴之后：https://b23.tv/IN9wEH8
+鎏金谷恩仇录之众议令篇： https://b23.tv/vIQBCn0
+红旗飘飘： https://b23.tv/JkPSe3f
+机甲元年 • 铸魂：  https://b23.tv/OXBOkUY
+
+
+网页的风格：要偏现代风，比较酷炫。我要部署到Vercel上。
+ 
+具体要求如下：
+✨ 核心特色
+●动态背景：采用Vanta.js实现飞鸟动画效果
+●霓虹渐变：标题文字带有动态渐变和故障特效
+●交互设计：游戏卡片悬停时有发光和抬升效果
+●响应式布局：完美适配各种设备屏幕
